@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: laughing-newton-c9dccfe3a1-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-2-backstractelb-0ea743-coll-291b3306703f489eb0fd86d3c33262c6/ # e.g. /infallible-naveen-... laughing-newton-c9dccfe3a1/
+  scaleTargetRef:
+    name: laughing-newton-c9dccfe3a1-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: laughing-newton-c9dccfe3a1-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
